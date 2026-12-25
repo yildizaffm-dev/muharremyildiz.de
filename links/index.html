@@ -3,66 +3,316 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0a1322">
-<title>Pflegebegleitstelle</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="theme-color" content="#070f1f">
+<title>Pflegebegleitstelle · Pflegegrad-Check</title>
 <style>
 @font-face{font-family:Sora;font-weight:100 800;font-display:swap;src:url(/fonts/sora-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
 @font-face{font-family:Sora;font-weight:100 800;font-display:swap;src:url(/fonts/sora-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(/fonts/figtree-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
 @font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(/fonts/figtree-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
-:root{--gold:#e0b863;--ink:#f4f1ea;--weich:#b4bccb;--linie:rgba(255,255,255,.14);color-scheme:dark}
+/* Layout: eine schmale Mittelspalte wie eine Visitenkarte; Startansicht = Links, #pflegegrad-check = Rechner */
+:root{
+  --navy-0:#070f1f; --navy-1:#0e1e3a; --navy-2:#16294b;
+  --glass:rgba(255,255,255,.06); --glass-line:rgba(255,255,255,.14);
+  --ink:#f3f1ec; --ink-soft:#b9c0cf; --ink-faint:#7f8aa1;
+  --gold:#d8b56a; --gold-soft:rgba(216,181,106,.16);
+  --ok:#7fc8a9; --serif:Sora,"Segoe UI",sans-serif;
+  --sans:Figtree,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(120% 70% at 70% -10%,#24395c 0,#101d33 42%,#0a1322 100%) fixed;color:var(--ink);font:16px/1.5 Figtree,"Segoe UI",sans-serif;padding:24px 18px 40px}
-.w{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
-.s{display:flex;justify-content:flex-end;gap:6px}
-.s button{font:inherit;font-size:.82rem;padding:8px 14px;border-radius:99px;border:1px solid var(--linie);background:none;color:var(--weich);cursor:pointer}
-.s button[aria-pressed=true]{border-color:var(--gold);color:var(--ink)}
-header{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
-.z{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 65% 20%,#28406a,#0d182b 75%);border:2px solid var(--gold);font:800 48px/1 Sora,"Segoe UI",sans-serif;letter-spacing:-4px;padding:0 4px 9px 0}
-.z b,h1 b{color:var(--gold);font-weight:inherit}
-h1{font:700 1.55rem/1.2 Sora,"Segoe UI",sans-serif;letter-spacing:-.02em;margin:0}
-header p{margin:0;color:var(--weich);max-width:36ch;text-wrap:pretty}
-nav.l{display:flex;flex-direction:column;gap:12px}
-.l a{display:flex;align-items:center;gap:14px;padding:17px 18px;border-radius:14px;border:1px solid var(--linie);background:rgba(255,255,255,.05);color:inherit;text-decoration:none}
-.l a:hover{border-color:var(--gold);background:rgba(255,255,255,.09)}
-.l a:first-child{background:var(--gold);border-color:var(--gold);color:#17120a}.l a:first-child span span{color:#3d3016}
-.l a>span{flex:1;display:flex;flex-direction:column}.l span span{font-size:.88rem;color:var(--weich)}
-footer{text-align:center;font-size:.82rem;color:#8c96a8;display:flex;flex-direction:column;gap:8px}footer a{color:inherit;margin:0 8px}footer p{margin:0}
-[lang=tr] [data-l=de],[lang=de] [data-l=tr]{display:none!important}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;background:radial-gradient(120% 70% at 50% -10%,var(--navy-2) 0%,var(--navy-1) 38%,var(--navy-0) 100%) fixed,var(--navy-0);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 40px}
+.wrap{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:12px}
+
+/* Kopf */
+.head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.logo{width:120px;height:auto;opacity:.95}
+.foto{width:116px;height:116px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+h1{font-family:var(--serif);font-weight:600;font-size:1.65rem;line-height:1.15;margin:4px 0 0;text-wrap:balance}
+.rolle{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0}
+.bio{color:var(--ink-soft);margin:0;max-width:34ch}
+.fakten{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:2px}
+.fakt{font-size:.74rem;padding:5px 11px;border-radius:999px;border:1px solid var(--glass-line);background:var(--glass);color:var(--ink)}
+.fakt b{color:var(--gold);font-weight:600}
+
+.pb{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 65% 20%,#28406a,#0d182b 75%);border:2px solid var(--gold);font:800 52px/1 Sora,"Segoe UI",sans-serif;letter-spacing:-4px;padding:0 4px 10px 0}
+.pb b,h1 b,.marke b{color:var(--gold);font-weight:inherit}
+h1{letter-spacing:-.02em;font-weight:700}
+.sprache{align-items:center}
+.marke{margin-right:auto;font:700 .92rem/1.2 Sora,"Segoe UI",sans-serif;letter-spacing:-.01em;text-decoration:none;padding:8px 0}
+/* Links */
+.links{display:flex;flex-direction:column;gap:12px}
+.link{display:grid;grid-template-columns:44px 1fr 18px;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--glass);border:1px solid var(--glass-line);text-decoration:none;transition:transform .15s ease,border-color .15s ease,background .15s ease;backdrop-filter:blur(10px);cursor:pointer;width:100%;font:inherit;color:inherit;text-align:left}
+.link:hover{transform:translateY(-2px);border-color:rgba(216,181,106,.55);background:rgba(255,255,255,.09)}
+.link.haupt{background:linear-gradient(135deg,rgba(216,181,106,.22),rgba(216,181,106,.08));border-color:rgba(216,181,106,.6)}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--gold-soft);color:var(--gold)}
+.ico svg{width:22px;height:22px}
+.ico img{width:36px;height:auto}
+.lt{display:flex;flex-direction:column;min-width:0}
+.lt strong{font-weight:600;font-size:.98rem}
+.lt span{font-size:.8rem;color:var(--ink-soft)}
+.pfeil{color:var(--ink-faint)}
+.offen{font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px dashed rgba(216,181,106,.5);padding:1px 6px;border-radius:6px;margin-left:6px;vertical-align:middle}
+
+/* Kontaktkarte */
+.karte{border-radius:18px;border:1px solid var(--glass-line);background:var(--glass);padding:18px;display:flex;flex-direction:column;gap:12px}
+.karte h2{font-family:var(--serif);font-weight:500;font-size:1.2rem;margin:0}
+.zeile{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.18)}
+.zeile code{font-family:var(--sans);font-size:.92rem;user-select:all;overflow-wrap:anywhere}
+.kopie{font:inherit;font-size:.74rem;padding:6px 10px;border-radius:8px;border:1px solid var(--glass-line);background:transparent;color:var(--ink);cursor:pointer}
+.termin{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 16px;border-radius:12px;background:linear-gradient(135deg,#d8b56a,#a8843f);color:#1a1405;font-weight:700;text-decoration:none}
+.termin svg{width:20px;height:20px}
+.klein{font-size:.74rem;color:var(--ink-faint);margin:0}
+
+.fuss{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink-faint);font-size:.74rem;text-align:center}
+.fuss img{width:110px;opacity:.75}
+.fuss nav{display:flex;gap:14px}
+
+/* Rechner */
+.zurueck{background:none;border:0;color:var(--ink-soft);font:inherit;cursor:pointer;padding:0;align-self:flex-start}
+.rkopf h2{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin:0 0 4px}
+.rkopf p{margin:0;color:var(--ink-soft)}
+.fort{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.fort i{display:block;height:100%;background:var(--gold);width:0;transition:width .25s ease}
+.modul{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0}
+.frage{font-family:var(--serif);font-size:1.25rem;line-height:1.3;margin:2px 0 0;text-wrap:balance}
+.hinweis{font-size:.82rem;color:var(--ink-soft);margin:0}
+.optionen{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;padding:13px 15px;border-radius:14px;border:1px solid var(--glass-line);background:var(--glass);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover{border-color:rgba(216,181,106,.55)}
+.opt[aria-pressed="true"]{border-color:var(--gold);background:var(--gold-soft)}
+.nav{display:flex;justify-content:space-between;gap:10px}
+.btn{font:inherit;font-weight:600;padding:12px 18px;border-radius:12px;border:1px solid var(--gold);background:var(--gold);color:#1a1405;cursor:pointer}
+.btn.leise{background:transparent;color:var(--ink);border-color:var(--glass-line);font-weight:500}
+.btn:disabled{opacity:.4;cursor:default}
+.ergebnis{display:flex;flex-direction:column;gap:16px}
+.pg{display:flex;align-items:baseline;gap:12px}
+.pg b{font-family:var(--serif);font-size:3.4rem;line-height:1;color:var(--gold)}
+.pg span{color:var(--ink-soft)}
+.skala{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,#2b3a5c 0 12.5%,#3b5a7a 12.5% 27%,#4d7a8a 27% 47.5%,#8a8a5c 47.5% 70%,#a7774a 70% 90%,#9a4f45 90%)}
+.skala i{position:absolute;top:-5px;width:4px;height:20px;border-radius:2px;background:var(--ink);transform:translateX(-2px)}
+.skalatext{display:flex;justify-content:space-between;font-size:.66rem;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.balken{display:flex;flex-direction:column;gap:9px}
+.bz{display:grid;grid-template-columns:1fr 64px;gap:4px 10px;font-size:.82rem;align-items:center}
+.bz .b{grid-column:1/-1;height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.bz .b i{display:block;height:100%;background:var(--gold)}
+.bz em{font-style:normal;color:var(--ink-soft);text-align:right;font-variant-numeric:tabular-nums}
+.sprache{max-width:460px;margin:0 auto 6px;display:flex;justify-content:flex-end;gap:6px}
+.sprache button{display:flex;align-items:center;gap:6px;font:inherit;font-size:.74rem;padding:5px 10px;border-radius:999px;border:1px solid var(--glass-line);background:var(--glass);color:var(--ink-soft);cursor:pointer}
+.sprache button[aria-pressed="true"]{border-color:var(--gold);color:var(--ink);background:var(--gold-soft)}
+.sprache svg{width:20px;height:14px;border-radius:2px;display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="w">
-<div class="s" role="group" aria-label="Sprache / Dil"><button type="button" data-s="de">Deutsch</button><button type="button" data-s="tr">Türkçe</button></div>
-<header>
-<div class="z" aria-hidden="true"><span>p<b>b</b></span></div>
-<h1>pflegebegleit<b>person</b>.de</h1>
-<p data-l="de">Wir begleiten Familien durch Antrag, Begutachtung und Bescheid. Ergebnisoffen, neutral und in Ihrer Sprache.</p>
-<p data-l="tr">Başvuru, değerlendirme ve karar yazısı sürecinde ailelerin yanındayız. Tarafsız, bağımsız ve kendi dilinizde.</p>
-</header>
-<nav class="l" data-l="de" aria-label="Links">
-<a href="/"><span><strong>Zur Pflegebegleitstelle</strong><span>Leistungen, Ablauf und häufige Fragen</span></span>›</a>
-<a href="/check"><span><strong>Pflegegrad-Check</strong><span>Kostenlose Ersteinschätzung zum Durchklicken</span></span>›</a>
-<a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2gqJxW3qSMt9TN8Qo8YpPsYMsQ3vn6XP1Gwu-eyHl6Z3mVQLrJ1vuw8SwwFzD1KHqLhM_xfMYg" rel="noopener"><span><strong>Termin online buchen</strong><span>Persönlich in Frankfurt oder per Video</span></span>›</a>
-<a href="mailto:kontakt@pflegebegleitperson.de"><span><strong>E-Mail schreiben</strong><span>kontakt@pflegebegleitperson.de</span></span>›</a>
-</nav>
-<nav class="l" data-l="tr" aria-label="Bağlantılar">
-<a href="/tr/"><span><strong>Pflegebegleitstelle sayfası</strong><span>Hizmetler, süreç ve sık sorulan sorular</span></span>›</a>
-<a href="/check"><span><strong>Bakım derecesi testi</strong><span>Ücretsiz ön değerlendirme</span></span>›</a>
-<a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2gqJxW3qSMt9TN8Qo8YpPsYMsQ3vn6XP1Gwu-eyHl6Z3mVQLrJ1vuw8SwwFzD1KHqLhM_xfMYg" rel="noopener"><span><strong>Online randevu alın</strong><span>Frankfurt’ta yüz yüze veya görüntülü</span></span>›</a>
-<a href="mailto:kontakt@pflegebegleitperson.de"><span><strong>E-posta yazın</strong><span>kontakt@pflegebegleitperson.de</span></span>›</a>
-</nav>
-<footer>
-<p data-l="de">Keine Rechtsberatung.</p><p data-l="tr">Hukuki danışmanlık değildir.</p>
-<div><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></div>
-</footer>
+
+<div class="sprache" role="group" aria-label="Sprache / Dil"><a class="marke" href="#">pflegebegleit<b>person</b>.de</a><button type="button" data-lang="de" aria-pressed="true"><svg viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" y="0" fill="#000"/><rect width="5" height="1" y="1" fill="#D00"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg>Deutsch</button><button type="button" data-lang="tr" aria-pressed="false"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#E30A17"/><circle cx="11.25" cy="10" r="5" fill="#fff"/><circle cx="12.5" cy="10" r="4" fill="#E30A17"/><polygon fill="#fff" points="16.6,10 21.3,8.47 18.4,12.47 18.4,7.53 21.3,11.53"/></svg>Türkçe</button></div>
+
+<div class="wrap" id="start">
+  <header class="head">
+    <div class="pb" aria-hidden="true"><span>p<b>b</b></span></div>
+    <h1>Pflegebegleitstelle</h1>
+    <p class="rolle" data-t="rolle">Pflegegrad · Begutachtung · Bescheid</p>
+    <p class="bio" data-t="bio">Wenn Mama oder Papa Pflege braucht: Wir begleiten Sie durch Antrag, Begutachtung und Bescheid. Bundesweit per Video, in Frankfurt vor Ort.</p>
+    <div class="fakten">
+      <span class="fakt" data-t="f1">neutral</span>
+      <span class="fakt" data-t="f2">ergebnisoffen</span>
+      <span class="fakt">Deutsch · Türkçe · العربية</span>
+    </div>
+  </header>
+
+  <nav class="links" aria-label="Links">
+    <button class="link haupt" type="button" data-ziel="kontakt">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span>
+      <span class="lt"><strong data-t="l1">Ihren Fall kostenlos prüfen lassen</strong><span data-t="l1s">Antwort in der Regel innerhalb von 24 Stunden</span></span>
+      <span class="pfeil">›</span>
+    </button>
+    <a class="link" href="/" data-tr="/tr/">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span>
+      <span class="lt"><strong data-t="l6">Pflegebegleitstelle</strong><span data-t="l6s">Leistungen, Ablauf und häufige Fragen</span></span>
+      <span class="pfeil">›</span>
+    </a>
+    <a class="link" href="#pflegegrad-check">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+      <span class="lt"><strong data-t="l2">Pflegegrad-Check</strong><span data-t="l2s">34 Fragen nach dem Begutachtungssystem (NBA)</span></span>
+      <span class="pfeil">›</span>
+    </a>
+  </nav>
+
+  <section class="karte" id="kontakt" aria-labelledby="kontakt-h">
+    <h2 id="kontakt-h" data-t="k1">Ersteinschätzung anfragen</h2>
+    <p class="hinweis" data-t="k2">Schreiben Sie kurz: wer pflegebedürftig ist, welcher Pflegegrad besteht und ob ein Bescheid oder Gutachten vorliegt. Antwort in der Regel innerhalb von 24 Stunden.</p>
+    <a class="termin" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2gqJxW3qSMt9TN8Qo8YpPsYMsQ3vn6XP1Gwu-eyHl6Z3mVQLrJ1vuw8SwwFzD1KHqLhM_xfMYg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4"/></svg><span data-t="l7">Termin online buchen</span></a>
+    <p class="klein" style="margin:-4px 0 2px;text-align:center" data-t="l7s">30 Minuten, kostenlos, per Video oder Telefon</p>
+    <div class="zeile"><code id="k-mail"><button class="kopie" type="button" id="k-mailbtn" style="margin:0">E-Mail-Adresse anzeigen</button></code></div>
+    <p class="klein" data-t="k3">Kostenfrei und unverbindlich. Keine Rechtsberatung; die Einschätzung ersetzt nicht die Begutachtung durch den Medizinischen Dienst.</p>
+  </section>
+
+  <footer class="fuss">
+    <span data-t="fuss">© 2026 Pflegebegleitstelle · Frankfurt am Main</span>
+    <nav><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
+  </footer>
 </div>
+
+<div class="wrap" id="rechner" hidden>
+  <button class="zurueck" type="button" id="zurueck" data-t="zur">‹ Zurück zu den Links</button>
+  <div class="rkopf">
+    <h2 data-t="l2">Pflegegrad-Check</h2>
+    <p data-t="r1">Orientierung nach den sechs Modulen der Begutachtung (§ 15 SGB XI). Ihre Antworten bleiben in diesem Browser.</p>
+  </div>
+  <div class="fort" aria-hidden="true"><i id="fort"></i></div>
+  <div id="fragebox" class="karte" aria-live="polite"></div>
+  <p class="klein" data-t="r2">Ergebnis ist eine Orientierung, kein Nachweis gegenüber der Pflegekasse. Maßgeblich ist allein das Gutachten des Medizinischen Dienstes bzw. von Medicproof.</p>
+</div>
+
 <script>
-(function(){var q=new URLSearchParams(location.search).get('l'),b=document.querySelectorAll('[data-s]');
-function s(l){document.documentElement.lang=l;b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.s===l)})}
-b.forEach(function(x){x.onclick=function(){s(x.dataset.s)}});
-s(q==='tr'||q==='de'?q:(navigator.language||'').slice(0,2)==='tr'?'tr':'de')})();
+(function(){
+const S=["selbständig","überwiegend selbständig","überwiegend unselbständig","unselbständig"];
+const F=["vorhanden","größtenteils vorhanden","in geringem Maße vorhanden","nicht vorhanden"];
+const H=["nie oder sehr selten","selten (1–3× pro Woche)","häufig (mehrmals pro Woche, nicht täglich)","täglich"];
+const M5=["nicht nötig","1–3× pro Woche","täglich","mehrmals täglich"];
+// m: Modul, w: Faktor fürs Rohpunkt-Hochrechnen, o: Optionen, p: Punkte je Option
+const Q=[
+ ["Mobilität","Positionswechsel im Bett",S,[0,1,2,3]],
+ ["Mobilität","Stabile Sitzposition halten",S,[0,1,2,3]],
+ ["Mobilität","Umsetzen, z. B. vom Bett auf den Stuhl",S,[0,1,2,3]],
+ ["Mobilität","Fortbewegen innerhalb der Wohnung",S,[0,1,2,3]],
+ ["Mobilität","Treppensteigen",S,[0,1,2,3]],
+ ["Kognition","Personen aus dem nahen Umfeld erkennen",F,[0,1,2,3]],
+ ["Kognition","Örtliche und zeitliche Orientierung",F,[0,1,2,3]],
+ ["Kognition","Sich an wesentliche Ereignisse erinnern",F,[0,1,2,3]],
+ ["Kognition","Alltagshandlungen in Schritten steuern",F,[0,1,2,3]],
+ ["Kognition","Entscheidungen im Alltag treffen",F,[0,1,2,3]],
+ ["Kognition","Bedürfnisse mitteilen und Gesprächen folgen",F,[0,1,2,3]],
+ ["Verhalten","Nächtliche Unruhe oder Umherwandern",H,[0,1,3,5]],
+ ["Verhalten","Abwehr von Pflege oder Unterstützung",H,[0,1,3,5]],
+ ["Verhalten","Ängste, Antriebslosigkeit, depressive Stimmung",H,[0,1,3,5]],
+ ["Verhalten","Verbal oder körperlich aggressives Verhalten",H,[0,1,3,5]],
+ ["Verhalten","Selbstschädigendes oder gefährdendes Verhalten",H,[0,1,3,5]],
+ ["Verhalten","Wahnvorstellungen oder Sinnestäuschungen",H,[0,1,3,5]],
+ ["Selbstversorgung","Waschen des Oberkörpers",S,[0,1,2,3]],
+ ["Selbstversorgung","Duschen oder Baden",S,[0,1,2,3]],
+ ["Selbstversorgung","An- und Auskleiden",S,[0,1,2,3]],
+ ["Selbstversorgung","Essen",S,[0,3,6,9]],
+ ["Selbstversorgung","Trinken",S,[0,2,4,6]],
+ ["Selbstversorgung","Benutzen der Toilette",S,[0,2,4,6]],
+ ["Selbstversorgung","Umgang mit Inkontinenz (Urin/Stuhl)",S,[0,1,2,3]],
+ ["Selbstversorgung","Mahlzeiten mundgerecht zubereiten",S,[0,1,2,3]],
+ ["Krankheit & Therapie","Medikamente, Injektionen, Messungen (z. B. Blutzucker)",M5,[0,0.5,1,2]],
+ ["Krankheit & Therapie","Verbände, Wundversorgung, Katheter, Stoma",M5,[0,0.5,1,2]],
+ ["Krankheit & Therapie","Arztbesuche, Therapien, Diät einhalten",M5,[0,0.5,1,2]],
+ ["Alltag & Kontakte","Tagesablauf gestalten",S,[0,1,2,3]],
+ ["Alltag & Kontakte","Ruhen und Schlafen",S,[0,1,2,3]],
+ ["Alltag & Kontakte","Sich beschäftigen",S,[0,1,2,3]],
+ ["Alltag & Kontakte","In die Zukunft planen",S,[0,1,2,3]],
+ ["Alltag & Kontakte","Mit Personen im direkten Kontakt umgehen",S,[0,1,2,3]],
+ ["Alltag & Kontakte","Kontakt außerhalb des direkten Umfelds",S,[0,1,2,3]]
+];
+// Gewichtung nach Anlage 2 zu § 15 SGB XI (Rohpunkt-Spannen → gewichtete Punkte)
+function stufe(roh,grenzen,werte){for(let i=grenzen.length-1;i>=0;i--){if(roh>=grenzen[i])return werte[i]}return 0}
+function auswerten(a){
+  const sum=(m)=>Q.reduce((s,q,i)=>s+(q[0]===m&&a[i]!=null?q[3][a[i]]:0),0);
+  const m1=sum("Mobilität");
+  const m2=sum("Kognition")*33/18;   // 6 von 11 Kriterien, auf volle Spanne hochgerechnet
+  const m3=sum("Verhalten")*65/30;   // 6 von 13 Kriterien
+  const m4=sum("Selbstversorgung")*54/36;
+  const m5=sum("Krankheit & Therapie")*2.5; // grobe Näherung
+  const m6=sum("Alltag & Kontakte");
+  const g1=stufe(m1,[0,2,4,6,10],[0,2.5,5,7.5,10]);
+  const g2=stufe(m2,[0,2,6,11,17],[0,3.75,7.5,11.25,15]);
+  const g3=stufe(m3,[0,1,3,5,7],[0,3.75,7.5,11.25,15]);
+  const g4=stufe(m4,[0,3,8,19,37],[0,10,20,30,40]);
+  const g5=stufe(m5,[0,1,2,4,6],[0,5,10,15,20]);
+  const g6=stufe(m6,[0,1,4,7,12],[0,3.75,7.5,11.25,15]);
+  const g23=Math.max(g2,g3);
+  const total=g1+g23+g4+g5+g6;
+  const pg=total>=90?5:total>=70?4:total>=47.5?3:total>=27?2:total>=12.5?1:0;
+  return {total,pg,teile:[["Mobilität",g1,10],[g2>=g3?"Kognition & Kommunikation":"Verhalten & Psyche",g23,15],["Selbstversorgung",g4,40],["Krankheit & Therapie",g5,20],["Alltag & soziale Kontakte",g6,15]]};
+}
+
+const TRT={
+ rolle:"Bakım derecesi · Değerlendirme · Karar",
+ bio:"Annenizin ya da babanızın bakıma ihtiyacı mı var? Başvuru, değerlendirme (Begutachtung) ve karar sürecinde yanınızdayız. Almanya genelinde görüntülü, Frankfurt’ta yüz yüze.",
+ f1:"tarafsız",
+ f2:"bağımsız",
+ l1:"Durumunuzu ücretsiz inceletin",
+ l1s:"Yanıt genellikle 24 saat içinde",
+ l2:"Bakım Derecesi Testi",
+ l2s:"Değerlendirme sistemine (NBA) göre 34 soru",
+ l7:"Online randevu alın",
+ l7s:"30 dakika, ücretsiz, görüntülü veya telefonla",
+ l6:"Pflegebegleitstelle",
+ l6s:"Hizmetler, süreç ve sık sorulanlar",
+ k1:"Ücretsiz ön değerlendirme isteyin",
+ k2:"Kısaca yazın: Bakıma ihtiyacı olan kişi kim, şu an hangi bakım derecesi (Pflegegrad) var ve elinizde bir karar (Bescheid) ya da rapor (Gutachten) var mı. Yanıt genellikle 24 saat içinde.",
+ kopie:"Kopyala",
+ k3:"Ücretsiz ve bağlayıcı değildir. Hukuki danışmanlık değildir; bu değerlendirme Medizinischer Dienst’in incelemesinin yerini tutmaz.",
+ fuss:"© 2026 Pflegebegleitstelle · Frankfurt am Main",
+ zur:"‹ Bağlantılara dön",
+ r1:"Değerlendirmenin altı modülüne göre bir yönlendirme (§ 15 SGB XI). Cevaplarınız yalnızca bu tarayıcıda kalır.",
+ r2:"Sonuç bir yönlendirmedir, bakım sigortasına (Pflegekasse) karşı kanıt değildir. Belirleyici olan yalnızca Medizinischer Dienst ya da Medicproof raporudur."
+};
+const DET={};document.querySelectorAll("[data-t]").forEach(e=>{if(!(e.dataset.t in DET))DET[e.dataset.t]=e.innerHTML});
+let LANG="de";try{LANG=localStorage.getItem("lang")||"de"}catch(e){}
+const P=(location.search.match(/[?&]l(?:ang)?=(tr|de)/)||[])[1];if(P)LANG=P;
+const OPT={tr:{S:["bağımsız","büyük ölçüde bağımsız","büyük ölçüde yardıma muhtaç","tamamen yardıma muhtaç"],F:["mevcut","büyük ölçüde mevcut","az ölçüde mevcut","mevcut değil"],H:["hiç veya çok nadir","nadiren (haftada 1–3 kez)","sık (haftada birkaç kez, her gün değil)","her gün"],M5:["gerekmiyor","haftada 1–3 kez","her gün","günde birkaç kez"]}};
+const MN={"Mobilität":"Hareket","Kognition":"Bilişsel durum","Verhalten":"Davranış ve ruh hali","Selbstversorgung":"Öz bakım","Krankheit & Therapie":"Hastalık ve tedavi","Alltag & Kontakte":"Gündelik yaşam ve ilişkiler","Kognition & Kommunikation":"Bilişsel durum ve iletişim","Verhalten & Psyche":"Davranış ve ruh hali","Alltag & soziale Kontakte":"Gündelik yaşam ve ilişkiler"};
+const QT=["Yatakta pozisyon değiştirme","Dengeli şekilde oturabilme","Yer değiştirme, ör. yataktan sandalyeye","Ev içinde hareket etme","Merdiven çıkma","Yakın çevresindeki kişileri tanıma","Yer ve zaman yönelimi","Önemli olayları hatırlama","Günlük işleri adım adım yürütme","Günlük hayatta karar verme","İhtiyaçlarını ifade etme ve konuşmaları takip etme","Gece huzursuzluğu veya amaçsız dolaşma","Bakıma veya yardıma karşı direnç","Korku, isteksizlik, depresif ruh hali","Sözlü veya fiziksel saldırgan davranış","Kendine zarar veren veya tehlikeli davranış","Sanrılar veya halüsinasyonlar","Üst bedeni yıkama","Duş alma veya banyo yapma","Giyinme ve soyunma","Yemek yeme","İçecek içme","Tuvaleti kullanma","İdrar/dışkı kaçırma ile başa çıkma","Yemeği yenecek hale getirme (doğrama, hazırlama)","İlaç, iğne, ölçümler (ör. kan şekeri)","Pansuman, yara bakımı, kateter, stoma","Doktor ziyaretleri, tedaviler, diyete uyma","Günü planlama","Dinlenme ve uyuma","Kendini meşgul etme","Geleceği planlama","Yakın çevredeki kişilerle iletişim","Yakın çevre dışındaki kişilerle iletişim"];
+const W={de:{frage:"Frage",von:"von",h1:"Wie gut gelingt das ohne Hilfe einer anderen Person?",h3:"Wie oft kommt das vor, sodass jemand eingreifen muss?",h5:"Wie oft braucht es dabei Hilfe einer anderen Person?",zur:"Zurück",neu:"Neu beginnen",ori:"Ihre Orientierung",unter:"Unter der Schwelle für Pflegegrad 1",pg:"Pflegegrad ",wahr:" wahrscheinlich",pkt:" von 100 gewichteten Punkten",tipp:"Liegt Ihr Ergebnis über dem aktuellen Pflegegrad, kann sich ein Höherstufungsantrag oder ein Widerspruch lohnen. Die Frist für einen Widerspruch beträgt einen Monat ab Zugang des Bescheids.",bespr:"Ergebnis besprechen",kopiert:"Kopiert"},
+ tr:{frage:"Soru",von:"/",h1:"Başka birinin yardımı olmadan ne kadar iyi yapılabiliyor?",h3:"Birinin müdahale etmesi gerekecek kadar ne sıklıkla oluyor?",h5:"Bunun için ne sıklıkla başka birinin yardımı gerekiyor?",zur:"Geri",neu:"Baştan başla",ori:"Sonucunuz",unter:"Bakım derecesi 1 eşiğinin altında",pg:"Bakım derecesi ",wahr:" muhtemel",pkt:" / 100 ağırlıklı puan",tipp:"Sonucunuz mevcut bakım derecesinin üzerindeyse, derece yükseltme başvurusu (Höherstufung) veya itiraz (Widerspruch) faydalı olabilir. İtiraz süresi, kararın size ulaşmasından itibaren bir aydır.",bespr:"Sonucu görüşelim",kopiert:"Kopyalandı"}};
+const w=k=>W[LANG][k];
+const mn=m=>LANG==="tr"?(MN[m]||m):m;
+const opts=(o)=>{if(LANG!=="tr")return o;return o===S?OPT.tr.S:o===F?OPT.tr.F:o===H?OPT.tr.H:OPT.tr.M5};
+function sprache(l){LANG=l;try{localStorage.setItem("lang",l)}catch(e){}
+  document.documentElement.lang=l;document.querySelectorAll("[data-tr]").forEach(e=>e.setAttribute("href",l==="tr"?e.dataset.tr:"/"));
+  document.querySelectorAll("[data-t]").forEach(e=>{const k=e.dataset.t;e.innerHTML=l==="tr"&&TRT[k]?TRT[k]:DET[k]});
+  document.querySelectorAll(".sprache button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
+  if(!document.getElementById("rechner").hidden)zeige();}
+
+let a=[];try{a=JSON.parse(localStorage.getItem("pgc")||"[]")}catch(e){a=[]}
+let idx=0;
+const box=document.getElementById("fragebox"),fort=document.getElementById("fort");
+function speichern(){try{localStorage.setItem("pgc",JSON.stringify(a))}catch(e){}}
+function zeige(){
+  if(idx>=Q.length){return ergebnis()}
+  const q=Q[idx];fort.style.width=(idx/Q.length*100)+"%";
+  box.innerHTML='<p class="modul">'+mn(q[0])+' · '+w("frage")+' '+(idx+1)+' '+w("von")+' '+Q.length+'</p><p class="frage">'+(LANG==="tr"?QT[idx]:q[1])+'</p><p class="hinweis">'+w("h1")+'</p><div class="optionen">'+opts(q[2]).map((o,i)=>'<button type="button" class="opt" aria-pressed="'+(a[idx]===i)+'" data-i="'+i+'">'+o+'</button>').join("")+'</div><div class="nav"><button type="button" class="btn leise" id="zur"'+(idx===0?' disabled':'')+'>'+w("zur")+'</button><button type="button" class="btn leise" id="neu">'+w("neu")+'</button></div>';
+  if(q[0]==="Verhalten")box.querySelector(".hinweis").textContent=w("h3");
+  if(q[0]==="Krankheit & Therapie")box.querySelector(".hinweis").textContent=w("h5");
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{a[idx]=+b.dataset.i;speichern();idx++;zeige()});
+  box.querySelector("#zur").onclick=()=>{if(idx>0){idx--;zeige()}};
+  box.querySelector("#neu").onclick=()=>{a=[];speichern();idx=0;zeige()};
+}
+function ergebnis(){
+  fort.style.width="100%";
+  const r=auswerten(a);
+  const txt=r.pg===0?w("unter"):w("pg")+r.pg+w("wahr");
+  box.innerHTML='<div class="ergebnis"><p class="modul">'+w("ori")+'</p><div class="pg"><b>'+(r.pg||"–")+'</b><span>'+txt+'<br>'+r.total.toFixed(1).replace(".",",")+w("pkt")+'</span></div><div><div class="skala"><i style="left:'+Math.min(100,r.total)+'%"></i></div><div class="skalatext"><span>0</span><span>12,5</span><span>27</span><span>47,5</span><span>70</span><span>90</span><span>100</span></div></div><div class="balken">'+r.teile.map(t=>'<div class="bz"><span>'+mn(t[0])+'</span><em>'+t[1].toString().replace(".",",")+' / '+t[2]+'</em><div class="b"><i style="width:'+(t[1]/t[2]*100)+'%"></i></div></div>').join("")+'</div><p class="hinweis">'+w("tipp")+'</p><div class="nav"><button type="button" class="btn" id="zukontakt">'+w("bespr")+'</button><button type="button" class="btn leise" id="neu2">'+w("neu")+'</button></div></div>';
+  box.querySelector("#zukontakt").onclick=()=>{location.hash="";setTimeout(()=>document.getElementById("kontakt").scrollIntoView({behavior:"smooth"}),50)};
+  box.querySelector("#neu2").onclick=()=>{a=[];speichern();idx=0;zeige()};
+}
+function route(){
+  const r=location.hash==="#pflegegrad-check";
+  document.getElementById("start").hidden=r;document.getElementById("rechner").hidden=!r;
+  if(r){idx=Math.min(a.filter(x=>x!=null).length,Q.length);zeige();window.scrollTo(0,0)}
+}
+window.addEventListener("hashchange",route);
+document.querySelectorAll(".sprache button").forEach(b=>b.onclick=()=>sprache(b.dataset.lang));
+document.querySelector(".marke").onclick=e=>{e.preventDefault();location.hash="";window.scrollTo(0,0)};
+sprache(LANG);route();
+document.getElementById("zurueck").onclick=()=>{location.hash=""};
+document.querySelector('[data-ziel="kontakt"]').onclick=()=>document.getElementById("kontakt").scrollIntoView({behavior:"smooth"});
+document.querySelectorAll("[data-kopie]").forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.kopie);const t=el.textContent;
+  const ok=()=>{b.textContent=w("kopiert");setTimeout(()=>b.innerHTML=LANG==="tr"?TRT.kopie:DET.kopie,1500)};
+  try{navigator.clipboard.writeText(t).then(ok,()=>{const s=getSelection(),rg=document.createRange();rg.selectNodeContents(el);s.removeAllRanges();s.addRange(rg)})}catch(e){}});
+})();
 </script>
+<script>(function(){var b=document.getElementById("k-mailbtn");if(!b)return;b.onclick=function(){var a=String.fromCharCode(107,111,110,116,97,107,116)+"@"+String.fromCharCode(112,102,108,101,103,101,98,101,103,108,101,105,116,112,101,114,115,111,110,46,100,101);var l=document.createElement("a");l.href="mai"+"lto:"+a;l.textContent=a;l.style.color="inherit";var c=document.getElementById("k-mail");c.innerHTML="";c.appendChild(l);};})();</script>
 </body>
 </html>
